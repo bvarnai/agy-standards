@@ -1,13 +1,13 @@
 ---
-name: 04-docs
-description: Audit and refine user guides, READMEs, and reference documentation for pragmatic developer-to-developer tone, plain active English, sentence-case headings, factual spec/codebase accuracy, and link integrity. Activate when reviewing documentation or running /04-docs.
+name: s4-docs
+description: Audit and refine user guides, READMEs, and reference documentation for pragmatic developer-to-developer tone, plain active English, sentence-case headings, factual spec/codebase accuracy, and link integrity. Activate when reviewing documentation or running /s4-docs.
 metadata:
-  lifecycle_stage: "04-docs"
+  lifecycle_stage: "s4-docs"
   mode: "interactive"
   recommended_flags: "--effort medium"
 ---
 
-# 04 — Documentation review
+# s4 — Documentation review
 
 ## Constraints & voice separation
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).

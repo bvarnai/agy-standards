@@ -11,6 +11,7 @@
 ## Antigravity skill naming
 - **Exported plugin skills (`skills/<skill-name>/SKILL.md`):** Use unprefixed `kebab-case` names (`name: <skill-name>`); `agy` namespaces them at runtime via `plugin.json` (`/<plugin-name>:<skill-name>`).
 - **Workspace-local skills (`.agents/skills/<prefix>-<skill-name>/SKILL.md`):** Prefix both the directory and frontmatter `name` with `<plugin-name>-` (from `plugin.json` `"name"` in plugin projects) or `<project-folder-name>-` (in all other projects), producing `/<prefix>-<skill-name>`.
+- **Leading lowercase letter (no leading digits):** Skill directory names and frontmatter `name` values must start with a lowercase letter (`a-z`), never a digit (`agy` `>=1.5.21` misclassifies leading-digit folders under `skills/` as versioned packages and drops all but the highest-numbered skill).
 
 ## Approval gates (actions requiring explicit confirmation)
 The agent must request explicit user approval or wait for explicit instruction before executing:

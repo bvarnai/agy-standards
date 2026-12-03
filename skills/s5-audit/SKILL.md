@@ -1,13 +1,13 @@
 ---
-name: 05-audit
-description: Execute a read-only pre-release readiness audit across code, specifications, user documentation, test suites, and CI/release pipelines to identify P0 blockers before tagging. Activate before running /06-release or /05-audit.
+name: s5-audit
+description: Execute a read-only pre-release readiness audit across code, specifications, user documentation, test suites, and CI/release pipelines to identify P0 blockers before tagging. Activate before running /s6-release or /s5-audit.
 metadata:
-  lifecycle_stage: "05-audit"
+  lifecycle_stage: "s5-audit"
   mode: "interactive | one-shot"
   recommended_flags: "--effort low"
 ---
 
-# 05 — Pre-release audit
+# s5 — Pre-release audit
 
 ## Constraints & role
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).
@@ -24,7 +24,7 @@ metadata:
 
 ### 2. Manifest, version & sanity alignment
 - Verify version strings, dependency matrices, and minimum runtime/compiler versions align across build manifests (`go.mod`, `pyproject.toml`, `pom.xml`, `CMakeLists.txt`), `.github/workflows/`, and `README.md`.
-- Flag broken links, dead references, or obvious stale flags/examples without re-auditing documentation prose (owned by `/04-docs`) or re-reading every source file.
+- Flag broken links, dead references, or obvious stale flags/examples without re-auditing documentation prose (owned by `/s4-docs`) or re-reading every source file.
 
 ### 3. Release governance, artifacts & CI/CD pipelines
 - Verify the presence and completeness of standard repository and release files: `LICENSE`, `CHANGELOG.md` (with unreleased changes cataloged), `CONTRIBUTING.md` (when applicable), `.gitignore`, `.gitattributes`, and (if used by the repository) the `## 🤖 AI Disclosure` footer in root `README.md`.

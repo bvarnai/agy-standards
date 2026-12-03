@@ -1,18 +1,18 @@
 ---
-name: 06-release
-description: Calculate the next semantic version, prepare CHANGELOG.md and version manifests via the project's branch/PR flow, and tag the updated default branch. Activate when preparing a release or running /06-release.
+name: s6-release
+description: Calculate the next semantic version, prepare CHANGELOG.md and version manifests via the project's branch/PR flow, and tag the updated default branch. Activate when preparing a release or running /s6-release.
 metadata:
-  lifecycle_stage: "06-release"
+  lifecycle_stage: "s6-release"
   mode: "interactive"
   recommended_flags: "--effort low"
 ---
 
-# 06 — Release
+# s6 — Release
 
 ## Constraints & execution scope
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).
 - **Permission:** Edit `CHANGELOG.md` and version strings in build manifests in CWD.
-1. **No re-auditing**: Assume `/05-audit` is complete and all `P0` blockers are resolved. Do not re-audit documentation, CI workflows, governance files, or code quality.
+1. **No re-auditing**: Assume `/s5-audit` is complete and all `P0` blockers are resolved. Do not re-audit documentation, CI workflows, governance files, or code quality.
 2. **Verification gate**: Never commit on or push the default branch. Never execute `git commit`, `git tag`, or `git push` without explicit user confirmation.
 
 ## Execution steps
@@ -39,7 +39,7 @@ Inspect `CHANGELOG.md` and project manifests (`pom.xml`, `build.gradle`, `packag
      - Update reference compare links at the bottom only if existing reference links are already present, matching their host and URL format. Leave compare links out if none exist or if this is a first release.
   4. **Stop without proposing a tag.** Output the calculated version and modified files, and instruct the user to:
      - Commit (`chore(release): prepare vX.Y.Z`) and merge via the project's branch/PR flow (if on the default branch, branch first via `git-brx` or the project's convention).
-     - Update the default branch and re-run `/06-release`.
+     - Update the default branch and re-run `/s6-release`.
 
 - **If already ready** (`## [X.Y.Z]` already exists in `CHANGELOG.md` with an empty `## [Unreleased]`—even if the PR date differs from today—and manifests match `X.Y.Z`, or the repository has no hardcoded manifest versions or `CHANGELOG.md` to update):
   1. Do not treat `chore(release): prepare vX.Y.Z` as unreleased work.

@@ -43,6 +43,10 @@ check_frontmatter() {
     echo "${file}: name '${name}' does not match directory '${expected_name}'" >&2
     return 1
   fi
+  if [[ "${expected_name}" =~ ^[0-9] ]]; then
+    echo "${file}: skill name '${expected_name}' must not start with a digit (agy >=1.5.21 version-folder bug)" >&2
+    return 1
+  fi
 
   local lifecycle_stage
   lifecycle_stage="$(sed -n 's/^[[:space:]]*lifecycle_stage:[[:space:]]*//p' <<<"${frontmatter}" \
@@ -222,6 +226,45 @@ check_tone_reference() {
 
   if ! grep -qxF -- "${expected}" "${file}"; then
     echo "${file}: missing canonical tone reference '${expected}'" >&2
+    return 1
+  fi
+}
+
+# check_plugin_skill_count <plugin-dir> [validate-output]
+# Fails unless `agy plugin validate` reports the same number of skills as
+# <plugin-dir>/skills/*/SKILL.md on disk. Optional [validate-output] injects
+# pre-captured command output for unit tests.
+check_plugin_skill_count() {
+  local plugin_dir="$1"
+  local output=""
+  local file
+  local expected=0
+  local reported
+
+  for file in "${plugin_dir}"/skills/*/SKILL.md; do
+    if [[ -f "${file}" ]]; then
+      expected=$((expected + 1))
+    fi
+  done
+
+  if [[ "$#" -ge 2 ]]; then
+    output="$2"
+  else
+    if ! output="$(agy plugin validate "${plugin_dir}" 2>&1)"; then
+      echo "${plugin_dir}: agy plugin validate failed:" >&2
+      echo "${output}" >&2
+      return 1
+    fi
+  fi
+
+  reported="$(sed -nE 's/(^|.*[[:space:]])skills[[:space:]]+([0-9]+).*/\2/p' <<<"${output}" | head -n 1)"
+  if [[ -z "${reported}" ]]; then
+    echo "${plugin_dir}: could not parse skill count from agy plugin validate output" >&2
+    return 1
+  fi
+
+  if [[ "${reported}" -ne "${expected}" ]]; then
+    echo "${plugin_dir}: agy plugin validate discovered ${reported} skill(s), expected ${expected} from ${plugin_dir}/skills/*/SKILL.md" >&2
     return 1
   fi
 }
