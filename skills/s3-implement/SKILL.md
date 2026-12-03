@@ -1,13 +1,13 @@
 ---
-name: 03-implement
-description: Implement features, refactors, or bug fixes strictly traceable to an approved specification or issue, enforcing stack-specific engineering standards, living spec synchronization, and automated test verification. Activate when implementing code, fixing bugs, or running /03-implement.
+name: s3-implement
+description: Implement features, refactors, or bug fixes strictly traceable to an approved specification or issue, enforcing stack-specific engineering standards, living spec synchronization, and automated test verification. Activate when implementing code, fixing bugs, or running /s3-implement.
 metadata:
-  lifecycle_stage: "03-implement"
+  lifecycle_stage: "s3-implement"
   mode: "interactive"
   recommended_flags: "--effort medium"
 ---
 
-# 03 — Spec-driven implementation
+# s3 — Spec-driven implementation
 
 ## Constraints
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).
@@ -15,7 +15,7 @@ metadata:
 
 ## Input contract
 1. **Source of truth**:
-   - Require an explicit issue (or `.issue-draft.md` in `CWD`) and/or approved specification in `docs/spec/`. If neither exists, halt and invoke `/02-issue` or `/00-spec` first.
+   - Require an explicit issue (or `.issue-draft.md` in `CWD`) and/or approved specification in `docs/spec/`. If neither exists, halt and invoke `/s2-issue` or `/s0-spec` first.
    - Read `docs/roadmap.md` when present to identify the active slice and parent integration branch.
    - When `docs/spec/global.md` exists alongside `docs/spec/<unit>.md`, read both `global.md` (for shared architecture, error codes, execution boundaries, and package dependency rules) and the target `<unit>.md` before writing code.
 2. **Topic branch check**:
@@ -52,4 +52,4 @@ Upon passing verification, output:
    git add <modified-files>
    git commit -m "<type>(<component>): <concise summary>"
    ```
-3. **Handoff**: Target the default branch for standalone issues, or the parent integration branch recorded in `docs/roadmap.md` for epic slices (and follow Phase C of `/01-roadmap` once the final slice merges). With `git-brx` on `PATH`, continue with the `git-brx` skill (sync, publish, review, and post-merge branch cleanup against the target branch). Without it, stop after the commit; the user publishes and opens the PR their own way.
+3. **Handoff**: Target the default branch for standalone issues, or the parent integration branch recorded in `docs/roadmap.md` for epic slices (and follow Phase C of `/s1-roadmap` once the final slice merges). With `git-brx` on `PATH`, continue with the `git-brx` skill (sync, publish, review, and post-merge branch cleanup against the target branch). Without it, stop after the commit; the user publishes and opens the PR their own way.

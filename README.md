@@ -28,15 +28,15 @@ Each coding or review step can then start in a fresh session and read what it ne
 ```mermaid
 flowchart LR
     subgraph Upfront ["Upfront design"]
-        Spec["Spec<br/>(/standards:00-spec)"] -.-> Roadmap["Roadmap<br/>(/standards:01-roadmap)"]
+        Spec["Spec<br/>(/standards:s0-spec)"] -.-> Roadmap["Roadmap<br/>(/standards:s1-roadmap)"]
     end
 
     subgraph Daily ["Daily development loop"]
-        Plan["Plan mode<br/>(/plan)"] --> Issue["Issue<br/>(/standards:02-issue)"] --> Code["Implement<br/>(/standards:03-implement)"]
+        Plan["Plan mode<br/>(/plan)"] --> Issue["Issue<br/>(/standards:s2-issue)"] --> Code["Implement<br/>(/standards:s3-implement)"]
     end
 
     subgraph Ship ["Release pipeline"]
-        Docs["Docs<br/>(/standards:04-docs)"] --> Audit["Audit<br/>(/standards:05-audit)"] --> Release["Release<br/>(/standards:06-release)"]
+        Docs["Docs<br/>(/standards:s4-docs)"] --> Audit["Audit<br/>(/standards:s5-audit)"] --> Release["Release<br/>(/standards:s6-release)"]
     end
 
     Roadmap -.->|"New project / module / epic"| Plan
@@ -44,14 +44,14 @@ flowchart LR
     Code -->|"Ready to ship"| Docs
 ```
 
-1. **Upfront design (`/standards:00-spec`, `/standards:01-roadmap`, as needed)**:
-   - **Write or update specs (`/standards:00-spec`)**: Create or update `docs/spec/` when starting a new project, adding a module, designing a large feature/change, or documenting existing code.
-   - **Slice a large spec (`/standards:01-roadmap`)**: When a new or updated spec is too large for one PR, split the work into ordered vertical slices (`docs/roadmap.md` on an integration branch), then run the **Daily development loop** once per slice.
-2. **Daily development loop (`Plan` $\rightarrow$ `/standards:02-issue` $\rightarrow$ `/standards:03-implement`)**:
+1. **Upfront design (`/standards:s0-spec`, `/standards:s1-roadmap`, as needed)**:
+   - **Write or update specs (`/standards:s0-spec`)**: Create or update `docs/spec/` when starting a new project, adding a module, designing a large feature/change, or documenting existing code.
+   - **Slice a large spec (`/standards:s1-roadmap`)**: When a new or updated spec is too large for one PR, split the work into ordered vertical slices (`docs/roadmap.md` on an integration branch), then run the **Daily development loop** once per slice.
+2. **Daily development loop (`Plan` $\rightarrow$ `/standards:s2-issue` $\rightarrow$ `/standards:s3-implement`)**:
    - **Plan (`--mode plan` / `/plan`)**: Discuss the problem and agree on the approach before touching code (or select the next `Pending` roadmap slice when inside an epic).
-   - **Create issue (`/standards:02-issue`)**: Turn the agreed plan or roadmap slice into a structured issue draft (`.issue-draft.md`) with acceptance criteria, edge cases, and test cases.
-   - **Implement (`/standards:03-implement`)**: Create a topic branch (off the default branch, or off the integration branch for epic slices), update `docs/spec/` and the code together, run tests and linters, and open a PR. Once all epic slices merge, remove `docs/roadmap.md` and merge the integration branch into `main`.
-3. **Release pipeline (`/standards:04-docs` $\rightarrow$ `/standards:05-audit` $\rightarrow$ `/standards:06-release`)**: When ready to release, review user docs, run a read-only audit across specs, code, and tests, and cut the release tag.
+   - **Create issue (`/standards:s2-issue`)**: Turn the agreed plan or roadmap slice into a structured issue draft (`.issue-draft.md`) with acceptance criteria, edge cases, and test cases.
+   - **Implement (`/standards:s3-implement`)**: Create a topic branch (off the default branch, or off the integration branch for epic slices), update `docs/spec/` and the code together, run tests and linters, and open a PR. Once all epic slices merge, remove `docs/roadmap.md` and merge the integration branch into `main`.
+3. **Release pipeline (`/standards:s4-docs` $\rightarrow$ `/standards:s5-audit` $\rightarrow$ `/standards:s6-release`)**: When ready to release, review user docs, run a read-only audit across specs, code, and tests, and cut the release tag.
 
 *(For a step-by-step example of how a full session looks in practice, see [docs/walkthrough.md](docs/walkthrough.md).)*
 
@@ -63,7 +63,7 @@ If `git-brx` is on `PATH`, the agent uses it for branches, syncing, and PRs. If 
 
 ### Working effectively
 
-- **Use plan mode as an interview.** Give a rough 2-sentence idea and ask `agy` to challenge the edge cases and trade-offs. Answering a few sharp questions triggers the same design thinking that used to happen while coding by hand. Then let `/standards:00-spec` or `/standards:02-issue` draft the Markdown from your answers.
+- **Use plan mode as an interview.** Give a rough 2-sentence idea and ask `agy` to challenge the edge cases and trade-offs. Answering a few sharp questions triggers the same design thinking that used to happen while coding by hand. Then let `/standards:s0-spec` or `/standards:s2-issue` draft the Markdown from your answers.
 - **Prototype when the design isn't clear yet.** Build a rough, throwaway version to learn what works, then write the real design into `docs/spec/`.
 - **Use the fast path for trivial changes.** Small fixes, doc edits, and dependency bumps don't need an issue.
 
@@ -83,8 +83,8 @@ agy-standards/
 │   ├── java.md                         # Modern Java idioms, null-safety, Maven/Gradle verification
 │   ├── embedded.md                     # Embedded C/C++ deterministic memory, ISR safety, HAL
 │   └── shell.md                        # Bash/Shell naming (kebab-case CLI), safety, shellcheck & Bats
-├── skills/                             # Lifecycle slash commands (/standards:00-spec .. /standards:06-release)
-│   └── <NN-skill>/SKILL.md             # Skill definition (+ templates/ where applicable)
+├── skills/                             # Lifecycle slash commands (/standards:s0-spec .. /standards:s6-release)
+│   └── <sN-skill>/SKILL.md             # Skill definition (+ templates/ where applicable)
 └── fragments/                          # Shared rule & prompt fragments (spec-driven, git, stack-routing, tone)
 ```
 
@@ -96,13 +96,13 @@ Run these skills inside an interactive `agy` session (assuming the plugin is lin
 
 | Stage | Slash command | When to run | Purpose |
 | :--- | :--- | :--- | :--- |
-| **0. Spec** | `/standards:00-spec` | New project, module, or big change | Author or update technical specs in `docs/spec/`. |
-| **1. Roadmap** | `/standards:01-roadmap` | Spec too large for a single PR | Partition `docs/spec/` into vertical slices on an integration branch. |
-| **2. Issue** | `/standards:02-issue` | Each PR (standalone or slice) | Draft strict, spec-driven issues. |
-| **3. Implement** | `/standards:03-implement` | Every PR | Implement features/fixes with spec sync & tests. |
-| **4. Docs** | `/standards:04-docs` | Before release | Audit docs for tone and factual accuracy. |
-| **5. Audit** | `/standards:05-audit` | Before release | Read-only pre-release readiness checklist. |
-| **6. Release** | `/standards:06-release` | When cutting a tag | Prepare changelog/manifests and tag default branch. |
+| **0. Spec** | `/standards:s0-spec` | New project, module, or big change | Author or update technical specs in `docs/spec/`. |
+| **1. Roadmap** | `/standards:s1-roadmap` | Spec too large for a single PR | Partition `docs/spec/` into vertical slices on an integration branch. |
+| **2. Issue** | `/standards:s2-issue` | Each PR (standalone or slice) | Draft strict, spec-driven issues. |
+| **3. Implement** | `/standards:s3-implement` | Every PR | Implement features/fixes with spec sync & tests. |
+| **4. Docs** | `/standards:s4-docs` | Before release | Audit docs for tone and factual accuracy. |
+| **5. Audit** | `/standards:s5-audit` | Before release | Read-only pre-release readiness checklist. |
+| **6. Release** | `/standards:s6-release` | When cutting a tag | Prepare changelog/manifests and tag default branch. |
 
 ### Model & effort mental compass
 
@@ -110,9 +110,9 @@ Start your `agy` session in **Build** (`medium`) as the default, then shift up t
 
 | Gear | When to use | Stages | Model profile | Effort & mode |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Design** | Designing architecture, slicing epics, catching subtle drift, or stuck on a hard bug | `00-spec`, `01-roadmap` | Strongest reasoning model | `high` *(+ `plan` for `00-spec`, `01-roadmap`)* |
-| **2. Build** *(default)* | Day-to-day coding, tests, issue drafting, and doc reviews | `02-issue`, `03-implement`, `04-docs` | Fast, surgical coding model | `medium` |
-| **3. Ship** | Deterministic checklists and release steps where deep reasoning adds latency | `05-audit`, `06-release` | Fastest available (or same model) | `low` |
+| **1. Design** | Designing architecture, slicing epics, catching subtle drift, or stuck on a hard bug | `s0-spec`, `s1-roadmap` | Strongest reasoning model | `high` *(+ `plan` for `s0-spec`, `s1-roadmap`)* |
+| **2. Build** *(default)* | Day-to-day coding, tests, issue drafting, and doc reviews | `s2-issue`, `s3-implement`, `s4-docs` | Fast, surgical coding model | `medium` |
+| **3. Ship** | Deterministic checklists and release steps where deep reasoning adds latency | `s5-audit`, `s6-release` | Fastest available (or same model) | `low` |
 
 For concrete model picks and per-stage rationale, see [docs/models.md](./docs/models.md).
 

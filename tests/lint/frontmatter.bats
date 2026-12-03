@@ -65,6 +65,15 @@ write_skill() {
   assert_output --partial "does not match directory"
 }
 
+@test "frontmatter check rejects a skill name starting with a digit" {
+  mkdir -p "${BATS_TEST_TMPDIR}/00-demo"
+  printf '%s\n' $'---\nname: 00-demo\ndescription: Does a thing.\n---\n# Demo' \
+    >"${BATS_TEST_TMPDIR}/00-demo/SKILL.md"
+  run check_frontmatter "${BATS_TEST_TMPDIR}/00-demo/SKILL.md" 00-demo
+  assert_failure
+  assert_output --partial "must not start with a digit"
+}
+
 @test "frontmatter check rejects a file without frontmatter" {
   write_skill $'# Demo\n\nname: demo'
   run check_frontmatter "${BATS_TEST_TMPDIR}/demo/SKILL.md" demo

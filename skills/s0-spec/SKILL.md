@@ -1,13 +1,13 @@
 ---
-name: 00-spec
-description: Author or update authoritative technical specifications under docs/spec/ (global.md for system-wide architecture/invariants and <unit>.md for subcommands or modules) before writing implementation code. Activate when planning architecture, reverse-engineering legacy code, or running /00-spec.
+name: s0-spec
+description: Author or update authoritative technical specifications under docs/spec/ (global.md for system-wide architecture/invariants and <unit>.md for subcommands or modules) before writing implementation code. Activate when planning architecture, reverse-engineering legacy code, or running /s0-spec.
 metadata:
-  lifecycle_stage: "00-spec"
+  lifecycle_stage: "s0-spec"
   mode: "interactive"
   recommended_flags: "--mode plan --effort high"
 ---
 
-# 00 — Technical specification authoring
+# s0 — Technical specification authoring
 
 ## Constraints
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).
@@ -48,5 +48,5 @@ When authoring specifications for non-CLI domains without a dedicated file in `t
 6. **Module registry & verification plan**
 
 ## Next step
-- **Spec or spec update too large for a single PR (new project or multi-PR epic):** Keep any uncommitted `docs/spec/` edits in the working tree (or use the baseline specs on a new repository) and proceed to `/01-roadmap` to partition the work into dependency-ordered vertical slices on an integration branch.
-- **Routine single-PR change:** Proceed to `/plan` and `/02-issue` to draft the work-unit issue.
+- **Spec or spec update too large for a single PR (new project or multi-PR epic):** Keep any uncommitted `docs/spec/` edits in the working tree (or use the baseline specs on a new repository) and proceed to `/s1-roadmap` to partition the work into dependency-ordered vertical slices on an integration branch.
+- **Routine single-PR change:** Proceed to `/plan` and `/s2-issue` to draft the work-unit issue.

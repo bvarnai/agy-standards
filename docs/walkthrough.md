@@ -14,7 +14,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 🧑 You:
 
 ```bash
-> /standards:00-spec we want to add a "dotctl clean" subcommand that removes broken symlinks from "$HOME"
+> /standards:s0-spec we want to add a "dotctl clean" subcommand that removes broken symlinks from "$HOME"
 ```
 
 🤖 Antigravity:
@@ -48,7 +48,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 ## Stage 1 — Epic roadmap *(new projects / multi-PR epics)*
 
-*(Skip this stage for single-PR changes and jump to [Stage 2](#stage-2--issue-drafting). Run it after `/standards:00-spec` when a new or updated spec is too large for a single PR.)*
+*(Skip this stage for single-PR changes and jump to [Stage 2](#stage-2--issue-drafting). Run it after `/standards:s0-spec` when a new or updated spec is too large for a single PR.)*
 
 ```bash
 > /plan
@@ -58,7 +58,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 🧑 You:
 
 ```bash
-> /standards:01-roadmap slice the baseline specs for dotctl
+> /standards:s1-roadmap slice the baseline specs for dotctl
 ```
 
 🤖 Antigravity:
@@ -94,10 +94,10 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 🧑 You:
 
 ```bash
-> /standards:02-issue add the clean subcommand from the spec
+> /standards:s2-issue add the clean subcommand from the spec
 ```
 
-*(If you run `/standards:02-issue` with no description in a fresh session, the agent asks 1–3 clarifying questions first; otherwise it derives the commit-format title from context.)*
+*(If you run `/standards:s2-issue` with no description in a fresh session, the agent asks 1–3 clarifying questions first; otherwise it derives the commit-format title from context.)*
 
 🤖 Antigravity:
 
@@ -114,7 +114,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 >   - **Edge cases and failure modes:** Valid symlinks untouched; missing target directory skipped with warning; permission error returns exit `1`; invalid `dotctl.yaml` returns exit `2`.
 >   - **Verification:** `go test -race ./...` and `go vet ./...`.
 >
->  Create the ticket in your tracker from `.issue-draft.md`, then run `/standards:03-implement`.
+>  Create the ticket in your tracker from `.issue-draft.md`, then run `/standards:s3-implement`.
 
 ---
 
@@ -127,7 +127,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 🧑 You:
 
 ```bash
-> /standards:03-implement implement issue from @[.issue-draft.md]
+> /standards:s3-implement implement issue from @[.issue-draft.md]
 ```
 
 🤖 Antigravity:
@@ -193,7 +193,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 🧑 You:
 
 ```bash
-> /standards:04-docs review README.md
+> /standards:s4-docs review README.md
 ```
 
 🤖 Antigravity:
@@ -221,7 +221,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 ```bash
-> /standards:05-audit
+> /standards:s5-audit
 ```
 
 🤖 Antigravity:
@@ -242,7 +242,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 ```bash
-> /standards:06-release
+> /standards:s6-release
 ```
 
 🤖 Antigravity:
@@ -251,9 +251,9 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 >
 >  Latest tag is `v0.3.0`. Commits since `v0.3.0` include `feat(clean): add dotctl clean subcommand` → next SemVer: `v0.4.0`.
 >
->  Updated `CHANGELOG.md` (moved `[Unreleased]` items under `## [0.4.0] - 2026-11-16`). **Stopped before tagging.** Create a release prep branch (`chore(release): prepare v0.4.0`), merge it into `main`, then re-run `/standards:06-release`.
+>  Updated `CHANGELOG.md` (moved `[Unreleased]` items under `## [0.4.0] - 2026-11-16`). **Stopped before tagging.** Create a release prep branch (`chore(release): prepare v0.4.0`), merge it into `main`, then re-run `/standards:s6-release`.
 
-*(User branches, commits, merges PR, updates `main`, and runs `/standards:06-release` again.)*
+*(User branches, commits, merges PR, updates `main`, and runs `/standards:s6-release` again.)*
 
 🤖 Antigravity:
 

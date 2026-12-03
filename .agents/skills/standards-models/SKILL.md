@@ -28,14 +28,14 @@ Classify the available models across the five `agy-standards` execution profiles
 
 | Lifecycle stages | Task profile | Primary bottleneck | Key selection criteria | Default effort |
 | :--- | :--- | :--- | :--- | :--- |
-| `00-spec`<br>`01-roadmap` | **1. Architecture, specs & epic slicing** | Multi-file synthesis, slicing & invariant design | Deepest reasoning, legacy reverse-engineering accuracy, long-context coherence, vertical slice decomposition. | `--mode plan --effort high` |
-| `02-issue`<br>`03-implement` | **2. Hands-on coding, TDD & tool loops** | 10–20 step tool-loop latency & surgical diff quality | Strict adherence to existing code style, minimal over-abstraction, fast `edit_file` $\rightarrow$ test cycles. | `--effort medium`<br>*(or `high` / `xhigh` for race/concurrency bugs)* |
-| `04-docs` | **3. Documentation tone & accuracy review** | Natural developer prose + technical verification | Avoids stiff AI phrasing while accurately cross-checking flags and examples against code. | `--effort medium` |
-| `05-audit` | **4. Pre-release readiness checklist** | Deterministic checklist execution (working tree, tests/linters, manifests, CI) | Low false-positive rate and fast turnaround on the release branch without re-auditing prose or re-reading every source file. | `--effort low` |
-| `06-release` | **5. Mechanical release cut** | Turnaround speed & strict procedure compliance | Fast, deterministic execution (SemVer bump, `CHANGELOG.md` update, Git tag staging) without re-auditing. | `--effort low` |
+| `s0-spec`<br>`s1-roadmap` | **1. Architecture, specs & epic slicing** | Multi-file synthesis, slicing & invariant design | Deepest reasoning, legacy reverse-engineering accuracy, long-context coherence, vertical slice decomposition. | `--mode plan --effort high` |
+| `s2-issue`<br>`s3-implement` | **2. Hands-on coding, TDD & tool loops** | 10–20 step tool-loop latency & surgical diff quality | Strict adherence to existing code style, minimal over-abstraction, fast `edit_file` $\rightarrow$ test cycles. | `--effort medium`<br>*(or `high` / `xhigh` for race/concurrency bugs)* |
+| `s4-docs` | **3. Documentation tone & accuracy review** | Natural developer prose + technical verification | Avoids stiff AI phrasing while accurately cross-checking flags and examples against code. | `--effort medium` |
+| `s5-audit` | **4. Pre-release readiness checklist** | Deterministic checklist execution (working tree, tests/linters, manifests, CI) | Low false-positive rate and fast turnaround on the release branch without re-auditing prose or re-reading every source file. | `--effort low` |
+| `s6-release` | **5. Mechanical release cut** | Turnaround speed & strict procedure compliance | Fast, deterministic execution (SemVer bump, `CHANGELOG.md` update, Git tag staging) without re-auditing. | `--effort low` |
 
 ## Output contract
 1. **Model evaluation summary**:
    - List the evaluated models and any changes compared to the previous [docs/models.md](../../../docs/models.md) table (which model leads for **Deep reasoning / architecture** vs. **Hands-on coding / tool loops** vs. **Fast mechanical tasks**, and why).
 2. **Update [docs/models.md](../../../docs/models.md)**:
-   - Propose and apply the updated recommendations table in [docs/models.md](../../../docs/models.md) (sorted chronologically by development phase `00-spec` $\rightarrow$ `06-release`) upon user confirmation.
+   - Propose and apply the updated recommendations table in [docs/models.md](../../../docs/models.md) (sorted chronologically by development phase `s0-spec` $\rightarrow$ `s6-release`) upon user confirmation.

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Leading-digit skill name guard (`rules/GEMINI.md`, `tests/lint/frontmatter.bats`) rejecting skill directories starting with `[0-9]` (`#61`).
+- Plugin skill discovery parity test (`tests/lint/plugin.bats`) verifying `agy plugin validate` discovers every `skills/*/SKILL.md` on disk (`#61`).
+
+### Changed
+- **BREAKING:** Prefixed lifecycle skills `00-spec`..`06-release` as `s0-spec`..`s6-release` (`/standards:s0-spec` through `/standards:s6-release`) to work around an upstream `agy` `>=1.5.21` version-folder skill discovery bug (`#61`).
+
 ## [0.3.0] - 2026-11-25
 
 ### Added

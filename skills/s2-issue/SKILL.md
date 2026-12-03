@@ -1,13 +1,13 @@
 ---
-name: 02-issue
-description: Strictly draft issues using the mandatory issue template with clear problem context, acceptance criteria, edge cases, and verification plans, saving the raw Markdown to .issue-draft.md. Activate whenever asked to write, draft, or generate an issue (feat:, fix:, refactor:, perf:, docs:, test:, ci:, build:, chore:) or running /02-issue.
+name: s2-issue
+description: Strictly draft issues using the mandatory issue template with clear problem context, acceptance criteria, edge cases, and verification plans, saving the raw Markdown to .issue-draft.md. Activate whenever asked to write, draft, or generate an issue (feat:, fix:, refactor:, perf:, docs:, test:, ci:, build:, chore:) or running /s2-issue.
 metadata:
-  lifecycle_stage: "02-issue"
+  lifecycle_stage: "s2-issue"
   mode: "interactive"
   recommended_flags: "--effort medium"
 ---
 
-# 02 — Issue drafting
+# s2 — Issue drafting
 
 ## Constraints
 - **Tone:** Follow [strict-technical-tone.md](../../fragments/strict-technical-tone.md).
