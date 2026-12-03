@@ -14,7 +14,7 @@ jobs:
     env:
       BATS_LIB_PATH: /usr/lib/bats
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Bats and ShellCheck
         run: |
