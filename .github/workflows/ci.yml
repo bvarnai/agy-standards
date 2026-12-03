@@ -21,6 +21,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends bats bats-assert bats-support shellcheck
 
+      - name: Install Antigravity CLI (agy)
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+          "${HOME}/.local/bin/agy" --version
+
       - name: Run Bats lint suite
         run: bats tests/lint
 
