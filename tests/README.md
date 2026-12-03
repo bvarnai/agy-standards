@@ -1,6 +1,6 @@
 # Tests
 
-Static checks for the plugin's prompt files. They read files only: no agent runs, no model calls, no network. That makes them deterministic and safe to run on every change, or in CI.
+Static checks for the plugin's prompt files and manifest. No agent runs, no model calls, and no network—every check runs locally against files on disk (plus `agy plugin validate` when `agy` is on `PATH`), making them deterministic and safe to run on every change or in CI.
 
 | File | What it checks |
 | :--- | :--- |

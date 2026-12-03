@@ -76,7 +76,7 @@ agy-standards/
 ├── plugin.json                         # Native agy plugin manifest
 ├── assets/logo.svg                     # Monochrome plugin mark
 ├── rules/                              # Universal always-on rule entrypoint
-│   └── GEMINI.md                       # @-imports fragments + formatting & tool policy
+│   └── GEMINI.md                       # @-imports fragments + formatting, skill naming & approval gates
 ├── standards/                          # Stack-specific standards (routed via fragments/stack-routing.md)
 │   ├── go.md                           # Go architecture, error wrapping, concurrency & testing
 │   ├── python.md                       # Python CLI/service architecture, strict typing, ruff/mypy/pytest

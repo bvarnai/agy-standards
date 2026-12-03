@@ -40,9 +40,9 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 > ▸ Thought for 2s
 >
->  Updated `docs/spec/global.md` (subcommand registry and exit code `2` invariant) and created `docs/spec/clean.md` (flags, `Runner` / `Inspector` boundary interface, error matrix).
+>  Updated `docs/spec/global.md` (subcommand registry and exit code `2` invariant) and created `docs/spec/clean.md` (flags, `Inspector` / `Remover` boundary interfaces, error matrix).
 >
->  Skipped optional sections in `clean.md`: Legacy discrepancies (greenfield subcommand).
+>  Skipped optional sections in `clean.md`: Prerequisites (no external binaries or env vars).
 
 ---
 
@@ -136,7 +136,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 >
 >  Checked `docs/spec/global.md`, `docs/spec/clean.md`, `.issue-draft.md`.
 >
->  Confirm to create the topic branch?
+>  Confirm creating the topic branch?
 
 🧑 You:
 

@@ -2,7 +2,7 @@
 
 Detailed model picks and per-stage rationale for `agy` sessions. For the high-level 3-gear summary (**Design / Build / Ship**), see [README.md](../README.md#model--effort-mental-compass).
 
-Choose the **model (`--model` / `/model`)** for its base instincts (**Gemini 4 Argon** for deep architectural synthesis, **Gemini 4 Hydrogen** / **Gemini 4 Neon** for surgical coding and fast tool loops, **Gemini 3.8 Flash** for low-cost mechanical tasks) and **effort (`--effort`)** for per-turn thinking depth:
+Choose the **model (`--model` / `/model`)** for its base instincts (**Gemini 4 Argon** for deep architectural synthesis, **Gemini 4 Hydrogen** / **Gemini 4 Neon** for surgical coding and fast tool loops, **Gemini 3.8 Flash** for low-cost mechanical tasks) and **effort (`--effort` / `/effort`)** for per-turn thinking depth:
 
 | Lifecycle stages | Engineering goal | Recommended model | Effort & mode | Why this combination works best |
 | :--- | :--- | :--- | :--- | :--- |
