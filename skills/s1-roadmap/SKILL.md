@@ -4,7 +4,6 @@ description: Partition new or updated docs/spec/ contracts into dependency-order
 metadata:
   lifecycle_stage: "s1-roadmap"
   mode: "interactive"
-  recommended_flags: "--mode plan --effort high"
 ---
 
 # s1 — Epic roadmap & slicing

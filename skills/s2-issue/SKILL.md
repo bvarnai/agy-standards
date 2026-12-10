@@ -4,7 +4,6 @@ description: Strictly draft issues using the mandatory issue template with clear
 metadata:
   lifecycle_stage: "s2-issue"
   mode: "interactive"
-  recommended_flags: "--effort medium"
 ---
 
 # s2 — Issue drafting

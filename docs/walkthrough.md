@@ -8,7 +8,6 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 ```bash
 > /plan
-> /effort high
 ```
 
 🧑 You:
@@ -52,7 +51,6 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 ```bash
 > /plan
-> /effort high
 ```
 
 🧑 You:
@@ -87,10 +85,6 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 ## Stage 2 — Issue drafting
 
-```bash
-> /effort medium
-```
-
 🧑 You:
 
 ```bash
@@ -119,10 +113,6 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 ---
 
 ## Stage 3 — Implementation
-
-```bash
-> /effort medium
-```
 
 🧑 You:
 
@@ -214,10 +204,6 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 *(Applied, committed, and merged.)*
 
 ### 5. Pre-release audit
-
-```bash
-> /effort low
-```
 
 🧑 You:
 ```bash

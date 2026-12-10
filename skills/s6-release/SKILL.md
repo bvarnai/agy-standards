@@ -4,7 +4,6 @@ description: Calculate the next semantic version, prepare CHANGELOG.md and versi
 metadata:
   lifecycle_stage: "s6-release"
   mode: "interactive"
-  recommended_flags: "--effort low"
 ---
 
 # s6 — Release
