@@ -69,7 +69,7 @@ If `git-brx` is on `PATH`, the agent uses it for branches, syncing, and PRs. If 
 
 ---
 
-## Repository organization
+## Plugin structure
 
 ```text
 agy-standards/
@@ -120,7 +120,7 @@ See the [Antigravity models guide](https://antigravity.google/docs/models) and [
 
 | Indicator (`usageIndicators`) | Recommended | How to use it |
 | :--- | :--- | :--- |
-| **Context window** (`"context"`) | On | Reset with `/clear` (alias `/new`) at task boundaries or before utilization climbs past **~50%**—threads crowded with build logs and old diffs degrade adherence. Because intent lives in `docs/spec/` and `.issue-draft.md`, starting fresh is cheap; use `/compact` only mid-task when you cannot reset yet. |
+| **Context window** (`"context"`) | On | Reset with `/clear` (alias `/new`) at task boundaries or before usage climbs past **~50%**—threads crowded with build logs and old diffs degrade adherence. Because intent lives in `docs/spec/` and `.issue-draft.md`, starting fresh is cheap; use `/compact` only mid-task when you cannot reset yet. |
 | **Model quota** (`"quota"`) | On | Catch runaway tool/test loops early (a sudden drop signals the agent is spinning) and check headroom before starting a large refactor or audit. |
 | **Quota reset time** (`"reset"`) | Off *(enable when low)* | Keep the status line uncluttered during normal work; toggle on when quota drops below **~30%** to decide whether to pause for a nearby reset or batch remaining prompts. |
 
@@ -144,7 +144,7 @@ To add a new stack (e.g. Rust, TypeScript), create `standards/<stack>.md` and ad
 
 `agy-standards` is packaged as a native Antigravity plugin (`plugin.json`).
 
-- **Install from GitHub (`agy` >= 1.5.11):**
+- **Install from GitHub (`agy` `>= 1.5.11`):**
 
   ```bash
   agy plugin install https://github.com/bvarnai/agy-standards

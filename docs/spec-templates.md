@@ -11,9 +11,9 @@ Maintainer guide for [skills/s0-spec](../skills/s0-spec/SKILL.md) specification 
 
 Add a new `<domain>.md` only when **all three** conditions hold:
 
-1. **Rule of Two:** At least two real projects in that domain have used [general.md](../skills/s0-spec/templates/general.md) and repeated the same structural edits. Do not add speculative templates upfront.
+1. **Rule of two:** At least two real projects in that domain have used [general.md](../skills/s0-spec/templates/general.md) and repeated the same structural edits. Do not add speculative templates upfront.
 2. **Distinct core primitives:** The domain requires different mandatory tables or sections—not merely renamed headings from `general.md`.
-   - Examples that qualify once Rule of Two holds: `service.md` (endpoint/RPC matrix, status codes & error envelope, authn/authz, SLOs/rate limits), `embedded.md` (pinout/bus map, RAM/flash/stack budgets, ISR/DMA latency, watchdog/power states, HAL ports), `library.md` (public API & SemVer/ABI compatibility contract, thread-safety guarantees).
+   - Examples that qualify once the rule of two holds: `service.md` (endpoint/RPC matrix, status codes & error envelope, authn/authz, SLOs/rate limits), `embedded.md` (pinout/bus map, RAM/flash/stack budgets, ISR/DMA latency, watchdog/power states, HAL ports), `library.md` (public API & SemVer/ABI compatibility contract, thread-safety guarantees).
    - Stay on `general.md` for hybrid multi-component systems or one-off domain twists already covered by toggling `Include when:` optional sections.
 3. **Single dominant archetype:** If a project combines multiple archetypes (for example, CLI + desktop GUI + web PWA), keep `docs/spec/global.md` on `general.md` and let each `docs/spec/<module>.md` define its own boundary.
 

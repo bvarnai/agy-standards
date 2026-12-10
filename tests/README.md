@@ -13,8 +13,9 @@ Static checks for the plugin's prompt files and manifest. No agent runs, no mode
 
 ## Requirements
 
-- [`bats-core`](https://github.com/bats-core/bats-core) and [`shellcheck`](https://www.shellcheck.net/) on `PATH`
+- [`bats-core`](https://github.com/bats-core/bats-core), [`jq`](https://jqlang.org/), and [`shellcheck`](https://www.shellcheck.net/) on `PATH`
 - The [`bats-support`](https://github.com/bats-core/bats-support) and [`bats-assert`](https://github.com/bats-core/bats-assert) libraries in a directory listed in `BATS_LIB_PATH` (loaded with `bats_load_library`)
+- Optional: `agy` on `PATH` to run the live `agy plugin validate` check in `lint/plugin.bats`
 
 ## Running
 

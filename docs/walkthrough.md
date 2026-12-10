@@ -6,13 +6,13 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 ## Stage 0 — Spec authoring
 
-```bash
+```text
 > /plan
 ```
 
 🧑 You:
 
-```bash
+```text
 > /standards:s0-spec we want to add a "dotctl clean" subcommand that removes broken symlinks from "$HOME"
 ```
 
@@ -29,7 +29,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > 1. Only scan target paths declared in `dotctl.yaml` (never walk arbitrary `$HOME` dirs).
   2. Delete only with `--force` (or interactive prompt); `--dry-run` prints candidates and exits `0`.
   3. Exit `2` on invalid config, `1` on filesystem I/O error.
@@ -49,13 +49,13 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 *(Skip this stage for single-PR changes and jump to [Stage 2](#stage-2--issue-drafting). Run it after `/standards:s0-spec` when a new or updated spec is too large for a single PR.)*
 
-```bash
+```text
 > /plan
 ```
 
 🧑 You:
 
-```bash
+```text
 > /standards:s1-roadmap slice the baseline specs for dotctl
 ```
 
@@ -69,7 +69,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > created #3
 ```
 
@@ -87,7 +87,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > /standards:s2-issue add the clean subcommand from the spec
 ```
 
@@ -116,7 +116,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > /standards:s3-implement implement issue from @[.issue-draft.md]
 ```
 
@@ -130,7 +130,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > Yes
 ```
 
@@ -164,7 +164,8 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 > Confirm commit and push/publish?
 
 🧑 You:
-```bash
+
+```text
 > commit and publish
 ```
 
@@ -182,13 +183,14 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 
 🧑 You:
 
-```bash
+```text
 > /standards:s4-docs review README.md
 ```
 
 🤖 Antigravity:
 
 > ▸ Thought for 22s
+>
 >  Found the following review points:
 >
 >  - `README.md:44`: Replace *"seamlessly cleans up"* with *"removes broken symlinks declared in `dotctl.yaml`"* (cut fluff, match `docs/spec/clean.md`).
@@ -197,7 +199,8 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 >  Apply these edits?
 
 🧑 You:
-```bash
+
+```text
 > apply
 ```
 
@@ -206,7 +209,8 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 ### 5. Pre-release audit
 
 🧑 You:
-```bash
+
+```text
 > /standards:s5-audit
 ```
 
@@ -227,7 +231,8 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 ### 6. Release
 
 🧑 You:
-```bash
+
+```text
 > /standards:s6-release
 ```
 
