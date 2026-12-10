@@ -1,6 +1,6 @@
 # Stack detection & domain rule routing
 
-Whenever planning (`--mode plan` / `/plan`), designing, drafting issues or specs, implementing, or auditing code in a workspace, inspect the current working directory (`CWD`) and read the matching domain standard(s) before proceeding:
+Whenever planning (`/plan`), designing, drafting issues or specs, implementing, or auditing code in a workspace, inspect the current working directory (`CWD`) and read the matching domain standard(s) before proceeding:
 
 | Marker in CWD / root | Language / domain | Standard to read & enforce | Verification commands |
 | :--- | :--- | :--- | :--- |

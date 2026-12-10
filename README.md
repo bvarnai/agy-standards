@@ -48,7 +48,7 @@ flowchart LR
    - **Write or update specs (`/standards:s0-spec`)**: Create or update `docs/spec/` when starting a new project, adding a module, designing a large feature/change, or documenting existing code.
    - **Slice a large spec (`/standards:s1-roadmap`)**: When a new or updated spec is too large for one PR, split the work into ordered vertical slices (`docs/roadmap.md` on an integration branch), then run the **Daily development loop** once per slice.
 2. **Daily development loop (`Plan` $\rightarrow$ `/standards:s2-issue` $\rightarrow$ `/standards:s3-implement`)**:
-   - **Plan (`--mode plan` / `/plan`)**: Discuss the problem and agree on the approach before touching code (or select the next `Pending` roadmap slice when inside an epic).
+   - **Plan (`/plan`)**: Discuss the problem and agree on the approach before touching code (or select the next `Pending` roadmap slice when inside an epic).
    - **Create issue (`/standards:s2-issue`)**: Turn the agreed plan or roadmap slice into a structured issue draft (`.issue-draft.md`) with acceptance criteria, edge cases, and test cases.
    - **Implement (`/standards:s3-implement`)**: Create a topic branch (off the default branch, or off the integration branch for epic slices), update `docs/spec/` and the code together, run tests and linters, and open a PR. Once all epic slices merge, remove `docs/roadmap.md` and merge the integration branch into `main`.
 3. **Release pipeline (`/standards:s4-docs` $\rightarrow$ `/standards:s5-audit` $\rightarrow$ `/standards:s6-release`)**: When ready to release, review user docs, run a read-only audit across specs, code, and tests, and cut the release tag.
