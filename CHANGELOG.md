@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
 ### Added
 - General specification template (`skills/s0-spec/templates/general.md`) for non-CLI and hybrid systems and template maintainer guide (`docs/spec-templates.md`) (`#63`).
 - Usage indicator recommendations (`context`, `quota`, `reset`) in `README.md`.
