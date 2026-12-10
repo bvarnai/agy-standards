@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- General specification template (`skills/s0-spec/templates/general.md`) for non-CLI and hybrid systems and template maintainer guide (`docs/spec-templates.md`) (`#63`).
+- Usage indicator recommendations (`context`, `quota`, `reset`) in `README.md`.
+
+### Changed
+- Hardened template loading in `skills/s0-spec/SKILL.md` to read linked templates directly instead of listing symlinked plugin directories (`#63`).
+- Switched default model guidance in `README.md`, `docs/philosophy.md`, and `docs/walkthrough.md` to Antigravity Orchestrator (`agy` `>= 1.5.17`) (`#65`).
+
+### Removed
+- Manual model/effort compass (`docs/models.md`, `.agents/skills/standards-models/SKILL.md`) and `metadata.recommended_flags` from skill frontmatter (`#65`).
+
 ## [0.4.0] - 2026-12-03
 
 ### Added
