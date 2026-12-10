@@ -14,12 +14,12 @@ metadata:
 - **Permission:** Create and edit files under `docs/spec/` in CWD.
 
 ## Domain template routing
-Select and read the specification template matching the target system's domain before drafting:
+This table lists all available templates—load the linked file directly with your file-reading tool (do not list plugin directories with shell commands, as symlinked plugins may be outside the terminal sandbox):
 
 | Project domain | Template to load | Topology |
 | :--- | :--- | :--- |
 | **CLI application / Shell toolkit** (Go, Shell/Bash, Rust, Python, C/C++) | [templates/cli.md](./templates/cli.md) | `docs/spec/global.md` + `docs/spec/<subcommand>.md` (or `global.md` only for single-command tools) |
-| **Other domains** (Library, service, firmware) | Fallback outline below (until a domain template is added under `templates/`) | `docs/spec/global.md` + optional `docs/spec/<module>.md` |
+| **Non-CLI or hybrid systems** (Desktop/web/mobile apps, services, libraries, firmware, multi-component systems) | [templates/general.md](./templates/general.md) | `docs/spec/global.md` + optional `docs/spec/<module>.md` |
 
 ## Core authoring directives
 1. **Strict global alignment (DRY)**:
@@ -37,15 +37,8 @@ Select and read the specification template matching the target system's domain b
    - Clean-break modernization: fix fragile legacy behaviors (race conditions, non-atomic writes, localized porcelain parsing) rather than preserving bugs, and include the conditional **Legacy discrepancies & modernization decisions** section in `global.md`.
 6. **Pre-flight ambiguity check**:
    - Inspect `README.md`, build markers, existing `docs/spec/` files, and any `/legacy` sources first. If critical architectural decisions remain ambiguous, ask concise clarifying questions before generating the spec.
-
-## Fallback outline for non-CLI domains
-When authoring specifications for non-CLI domains without a dedicated file in `templates/`, structure `docs/spec/global.md` (and optional `docs/spec/<module>.md`) covering:
-1. **System overview & public interface / protocol conventions**
-2. **Runtime environment, dependencies & configuration schema**
-3. **Error taxonomy & fault / status code matrix**
-4. **Execution boundaries, concurrency & resource/ISR safety**
-5. **Package / module architecture & shared domain models**
-6. **Module registry & verification plan**
+7. **Spec scope boundary (keep non-spec content out)**:
+   - Keep `docs/spec/` strictly focused on normative behavior, contracts, and invariants. Never put phased implementation milestones (those belong in `/s1-roadmap` `docs/roadmap.md`) or local developer setup runbooks (those belong in `README.md` or developer docs) inside `docs/spec/`.
 
 ## Next step
 - **Spec or spec update too large for a single PR (new project or multi-PR epic):** Keep any uncommitted `docs/spec/` edits in the working tree (or use the baseline specs on a new repository) and proceed to `/s1-roadmap` to partition the work into dependency-ordered vertical slices on an integration branch.

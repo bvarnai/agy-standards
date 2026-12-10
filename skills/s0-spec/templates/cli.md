@@ -90,6 +90,8 @@ Keep subcommand specs concise (~40–80 lines). Reference `docs/spec/global.md` 
 ```markdown
 # Spec: <binary-name> <subcommand>
 
+Shared global flags, error categories, and invariants are defined in [global.md](./global.md).
+
 ## 1. Command signature
 - **Usage:** `<binary> <subcommand> [flags] <args>`
 - **Arguments:** positional arguments, cardinality, and path resolution rules.

@@ -149,6 +149,8 @@ To add a new stack (e.g. Rust, TypeScript), create `standards/<stack>.md` and ad
   ln -sfn "<path-to-agy-standards>" ~/.gemini/config/plugins/standards
   ```
 
+  *(Note: When running `agy` in another workspace, the terminal sandbox does not mount the symlink target, so shell commands like `ls` cannot traverse `~/.gemini/config/plugins/standards`. Antigravity's native file-reading tool still resolves the symlink normally.)*
+
 ---
 
 ## 🤖 AI Disclosure
