@@ -1,17 +1,17 @@
 # Specification templates
 
-Maintainer guide for [skills/s0-spec](../SKILL.md) specification templates. This file is not linked from `SKILL.md` and is not loaded into downstream agent sessions.
+Maintainer guide for [skills/s0-spec](../skills/s0-spec/SKILL.md) specification templates. This file is not loaded into downstream agent sessions.
 
 | Template | Scope |
 | :--- | :--- |
-| [cli.md](./cli.md) | Pure CLI applications and shell toolkits (`--flag` tables, exit code matrix, TTY/color, `<subcommand>.md`) |
-| [general.md](./general.md) | Non-CLI and hybrid systems (desktop, web/mobile, services, libraries, firmware, multi-component repos) |
+| [cli.md](../skills/s0-spec/templates/cli.md) | Pure CLI applications and shell toolkits (`--flag` tables, exit code matrix, TTY/color, `<subcommand>.md`) |
+| [general.md](../skills/s0-spec/templates/general.md) | Non-CLI and hybrid systems (desktop, web/mobile, services, libraries, firmware, multi-component repos) |
 
 ## When to add a specialty template
 
 Add a new `<domain>.md` only when **all three** conditions hold:
 
-1. **Rule of Two:** At least two real projects in that domain have used [general.md](./general.md) and repeated the same structural edits. Do not add speculative templates upfront.
+1. **Rule of Two:** At least two real projects in that domain have used [general.md](../skills/s0-spec/templates/general.md) and repeated the same structural edits. Do not add speculative templates upfront.
 2. **Distinct core primitives:** The domain requires different mandatory tables or sections—not merely renamed headings from `general.md`.
    - Examples that qualify once Rule of Two holds: `service.md` (endpoint/RPC matrix, status codes & error envelope, authn/authz, SLOs/rate limits), `embedded.md` (pinout/bus map, RAM/flash/stack budgets, ISR/DMA latency, watchdog/power states, HAL ports), `library.md` (public API & SemVer/ABI compatibility contract, thread-safety guarantees).
    - Stay on `general.md` for hybrid multi-component systems or one-off domain twists already covered by toggling `Include when:` optional sections.
@@ -19,7 +19,7 @@ Add a new `<domain>.md` only when **all three** conditions hold:
 
 ## Required template contract
 
-Every template under `skills/s0-spec/templates/` must match the structure and visual conventions of [cli.md](./cli.md) and [general.md](./general.md):
+Every template under `skills/s0-spec/templates/` must match the structure and visual conventions of [cli.md](../skills/s0-spec/templates/cli.md) and [general.md](../skills/s0-spec/templates/general.md):
 
 - **Template A + Template B:** Define `docs/spec/global.md` and `docs/spec/<unit>.md` inside fenced `markdown` blocks.
 - **Core vs. optional split:** Separate `## Core sections (always included)` from `## Optional sections (omit when not applicable)`, and give every optional section an `*Include when:*` line so skip-reporting in `SKILL.md` works identically across templates.
@@ -29,5 +29,5 @@ Every template under `skills/s0-spec/templates/` must match the structure and vi
 
 ## Registration & verification
 
-1. Add one row to the routing table in [../SKILL.md](../SKILL.md).
+1. Add one row to the routing table in [skills/s0-spec/SKILL.md](../skills/s0-spec/SKILL.md).
 2. Run `bats tests/lint` and verify all checks pass.
