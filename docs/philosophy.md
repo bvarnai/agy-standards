@@ -39,7 +39,7 @@ If the agent hits a design question the spec doesn't answer, the intended behavi
 | Layer | Loaded | Purpose | Why it's separate |
 | :--- | :--- | :--- | :--- |
 | **Rules** (`rules/`) | Always | Workflow, commit conventions, stack routing, and approval gates | Kept small because they cost context on every turn |
-| **Skills** (`skills/`) | When invoked (`/standards:s0-spec` … `/standards:s6-release`) | One lifecycle step each | Each step runs in its own session with its own effort level |
+| **Skills** (`skills/`) | When invoked (`/standards:s0-spec` … `/standards:s6-release`) | One lifecycle step each | Each step runs in its own focused session without unrelated prompts in context |
 | **Standards** (`standards/`) | When a stack marker matches (`go.mod`, `pyproject.toml`, `pom.xml`, …) | Language-specific idioms and verification commands | A Go project doesn't need Java rules in context |
 | **Fragments** (`fragments/`) | Imported by rules or referenced by skills | Shared constraints such as tone | Written once, reused everywhere |
 

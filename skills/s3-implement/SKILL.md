@@ -4,7 +4,6 @@ description: Implement features, refactors, or bug fixes strictly traceable to a
 metadata:
   lifecycle_stage: "s3-implement"
   mode: "interactive"
-  recommended_flags: "--effort medium"
 ---
 
 # s3 — Spec-driven implementation

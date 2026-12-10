@@ -4,7 +4,6 @@ description: Execute a read-only pre-release readiness audit across code, specif
 metadata:
   lifecycle_stage: "s5-audit"
   mode: "interactive | one-shot"
-  recommended_flags: "--effort low"
 ---
 
 # s5 — Pre-release audit

@@ -104,17 +104,15 @@ Run these skills inside an interactive `agy` session (assuming the plugin is lin
 | **5. Audit** | `/standards:s5-audit` | Before release | Read-only pre-release readiness checklist. |
 | **6. Release** | `/standards:s6-release` | When cutting a tag | Prepare changelog/manifests and tag default branch. |
 
-### Model & effort mental compass
+### Model selection
 
-Start your `agy` session in **Build** (`medium`) as the default, then shift up to **Design** (`high`) or down to **Ship** (`low`) when the stage calls for it:
+Use **Orchestrator** as your default across the lifecycle (`agy` `>= 1.5.17`)—Antigravity natively pairs a reasoning planner with a fast executor, resolves eligible models from your account automatically, and ships with tuned planner/executor defaults.
 
-| Gear | When to use | Stages | Model profile | Effort & mode |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Design** | Designing architecture, slicing epics, catching subtle drift, or stuck on a hard bug | `s0-spec`, `s1-roadmap` | Strongest reasoning model | `high` *(+ `plan` for `s0-spec`, `s1-roadmap`)* |
-| **2. Build** *(default)* | Day-to-day coding, tests, issue drafting, and doc reviews | `s2-issue`, `s3-implement`, `s4-docs` | Fast, surgical coding model | `medium` |
-| **3. Ship** | Deterministic checklists and release steps where deep reasoning adds latency | `s5-audit`, `s6-release` | Fastest available (or same model) | `low` |
+- **Inspect or customize:** Adjust Orchestrator roles and per-role effort inside `/model` (`Tab` / `Shift+Tab` in `agy`). `/effort` and `--effort` apply only to standalone models and are ignored by Orchestrator.
+- **Reset to Antigravity defaults:** `agy` persists only non-default overrides in `~/.gemini/antigravity-cli/settings.json`; remove the `"orchestrator"` key to fall back to Antigravity's current defaults (useful after upgrading `agy`, since upgrades preserve saved overrides).
+- **Standalone overrides:** Switch to a single fast model with `--effort low` only if you want minimum latency for mechanical steps (`s5-audit`, `s6-release`), or pass `--settings <file>` for reproducible headless (`agy -p`) runs.
 
-For concrete model picks and per-stage rationale, see [docs/models.md](./docs/models.md).
+See the [Antigravity models guide](https://antigravity.google/docs/models) and [CLI reference](https://antigravity.google/docs/cli/reference) for current options and flags.
 
 ---
 

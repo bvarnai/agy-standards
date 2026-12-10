@@ -4,7 +4,6 @@ description: Audit and refine user guides, READMEs, and reference documentation 
 metadata:
   lifecycle_stage: "s4-docs"
   mode: "interactive"
-  recommended_flags: "--effort medium"
 ---
 
 # s4 — Documentation review

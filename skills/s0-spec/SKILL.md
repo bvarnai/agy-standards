@@ -4,7 +4,6 @@ description: Author or update authoritative technical specifications under docs/
 metadata:
   lifecycle_stage: "s0-spec"
   mode: "interactive"
-  recommended_flags: "--mode plan --effort high"
 ---
 
 # s0 — Technical specification authoring
