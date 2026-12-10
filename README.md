@@ -6,7 +6,7 @@
 >
 > *"The old system scaled consistency. The new system must scale intent."* — [Katie Dill, Stripe](https://www.youtube.com/watch?v=GLvFTMtw4Jk)
 
-*In the era of AI coding, I still plan, write it down, and review the changes—focusing on intent and behavior rather than line-by-line code. Some people run 4–6 agents in parallel; my brain has a concurrency limit of 1.*
+*In the era of AI coding, I still plan, write it down, and review the changes—focusing on intent and behavior rather than line-by-line code.*
 
 ---
 
@@ -113,6 +113,16 @@ Use **Orchestrator** as your default across the lifecycle (`agy` `>= 1.5.17`)—
 - **Standalone overrides:** Switch to a single fast model with `--effort low` only if you want minimum latency for mechanical steps (`s5-audit`, `s6-release`), or pass `--settings <file>` for reproducible headless (`agy -p`) runs.
 
 See the [Antigravity models guide](https://antigravity.google/docs/models) and [CLI reference](https://antigravity.google/docs/cli/reference) for current options and flags.
+
+### Usage indicators
+
+`agy` hides usage telemetry by default (`"usageIndicators": []`). Enable it in `/config` (or `~/.gemini/antigravity-cli/settings.json`) to keep sessions sharp and avoid surprise rate limits:
+
+| Indicator (`usageIndicators`) | Recommended | How to use it |
+| :--- | :--- | :--- |
+| **Context window** (`"context"`) | On | Reset with `/clear` (alias `/new`) at task boundaries or before utilization climbs past **~50%**—threads crowded with build logs and old diffs degrade adherence. Because intent lives in `docs/spec/` and `.issue-draft.md`, starting fresh is cheap; use `/compact` only mid-task when you cannot reset yet. |
+| **Model quota** (`"quota"`) | On | Catch runaway tool/test loops early (a sudden drop signals the agent is spinning) and check headroom before starting a large refactor or audit. |
+| **Quota reset time** (`"reset"`) | Off *(enable when low)* | Keep the status line uncluttered during normal work; toggle on when quota drops below **~30%** to decide whether to pause for a nearby reset or batch remaining prompts. |
 
 ---
 
