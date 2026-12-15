@@ -7,8 +7,8 @@ Static checks for the plugin's prompt files and manifest. No agent runs, no mode
 | `lint/frontmatter.bats` | Every `skills/*/SKILL.md` and `.agents/skills/*/SKILL.md` has YAML frontmatter with a non-empty `description`, a `name` matching its directory, no leading digit in the skill name, a `metadata.lifecycle_stage` matching its directory when declared, and a `<plugin-name>-` prefix on workspace skills. |
 | `lint/links.bats` | Every relative Markdown link and `@[…](…)` import in `rules/`, `skills/`, `.agents/skills/`, `standards/`, `fragments/`, `docs/`, and `README.md` resolves. Links inside code blocks and inline code are ignored. |
 | `lint/budget.bats` | `rules/GEMINI.md` plus its `@` imports stays within Antigravity's [24,000-byte rule cap](https://antigravity.google/docs/rules-workflows). Over the cap, Antigravity truncates the file. |
-| `lint/conventions.bats` | No commit template in `skills/` uses an issue number as its scope (`feat(#42): …`), no rule or skill calls the GitHub CLI (`gh …`), and every skill uses the canonical tone fragment reference. |
-| `lint/permissions.bats` | Every `skills/*/SKILL.md` declares exactly one `- **Permission:**` line, and no rule or skill proposes pushing `main` or `master`. |
+| `lint/conventions.bats` | No commit template in `skills/` or `.agents/skills/` uses an issue number as its scope (`feat(#42): …`), no rule or skill calls the GitHub CLI (`gh …`), and every plugin skill uses the canonical tone fragment reference. |
+| `lint/permissions.bats` | Every `skills/*/SKILL.md` and `.agents/skills/*/SKILL.md` declares exactly one `- **Permission:**` line, and no rule or skill proposes pushing `main` or `master`. |
 | `lint/plugin.bats` | Verifies that `agy plugin validate` discovers every `skills/*/SKILL.md` directory on disk (skipping the live check only when `agy` is absent on `PATH`), plus unit tests for count matching, dropped-skill mismatches, and parse failures. |
 
 ## Requirements

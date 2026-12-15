@@ -22,7 +22,7 @@ metadata:
 - Execute the full automated test suite (with race detection / memory checks enabled) and static analysis/linters (`go vet`, `ruff check`, `mypy`, `cargo clippy`, `shellcheck`, compiler warnings).
 
 ### 2. Manifest, version & sanity alignment
-- Verify version strings, dependency matrices, and minimum runtime/compiler versions align across build manifests (`go.mod`, `pyproject.toml`, `pom.xml`, `Cargo.toml`, `CMakeLists.txt`), `.github/workflows/`, and `README.md`.
+- Verify version strings, dependency matrices, and minimum runtime/compiler versions align across build manifests (`go.mod`, `pyproject.toml`, `pom.xml`, `Cargo.toml`, `CMakeLists.txt`, `plugin.json`), `.github/workflows/`, and `README.md`.
 - Flag broken links, dead references, or obvious stale flags/examples without re-auditing documentation prose (owned by `/s4-docs`) or re-reading every source file.
 
 ### 3. Release governance, artifacts & CI/CD pipelines

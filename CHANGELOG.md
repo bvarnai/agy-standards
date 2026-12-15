@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Rust (`standards/rust.md`) and layered pure-Rust GUI utility (`standards/rust-ui.md`) engineering standards, stack routing (`fragments/stack-routing.md`), `cargo install` approval gate (`rules/GEMINI.md`), and Rust verification/manifest hooks in `s3-implement` and `s5-audit` (`#67`).
+
+### Changed
+- Standardized plan mode references to `/plan` across `README.md`, `fragments/spec-driven.md`, and `fragments/stack-routing.md`, and refined `docs/walkthrough.md` and `docs/spec-templates.md`.
+- Added `plugin.json` to the manifest audit list in `skills/s5-audit/SKILL.md` and extended `tests/lint/conventions.bats` and `tests/lint/permissions.bats` to cover workspace skills in `.agents/skills/`.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added

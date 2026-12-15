@@ -7,12 +7,12 @@ setup() {
 }
 
 @test "no commit template in skills uses an issue-number scope" {
-  run check_no_issue_scoped_commits "${REPO_ROOT}/skills"
+  run check_no_issue_scoped_commits "${REPO_ROOT}/skills" "${REPO_ROOT}/.agents/skills"
   assert_success
 }
 
 @test "no rule or skill calls the GitHub CLI" {
-  run check_no_gh_calls "${REPO_ROOT}/rules" "${REPO_ROOT}/skills"
+  run check_no_gh_calls "${REPO_ROOT}/rules" "${REPO_ROOT}/skills" "${REPO_ROOT}/.agents/skills"
   assert_success
 }
 

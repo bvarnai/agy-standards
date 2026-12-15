@@ -8,14 +8,14 @@ setup() {
 
 @test "every skill declares exactly one Permission line" {
   local skill
-  for skill in "${REPO_ROOT}"/skills/*/SKILL.md; do
+  for skill in "${REPO_ROOT}"/skills/*/SKILL.md "${REPO_ROOT}"/.agents/skills/*/SKILL.md; do
     run check_permission_line "${skill}"
     assert_success
   done
 }
 
 @test "no rule or skill proposes pushing the default branch" {
-  run check_no_default_branch_push "${REPO_ROOT}/rules" "${REPO_ROOT}/skills"
+  run check_no_default_branch_push "${REPO_ROOT}/rules" "${REPO_ROOT}/skills" "${REPO_ROOT}/.agents/skills"
   assert_success
 }
 
