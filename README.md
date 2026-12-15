@@ -81,6 +81,8 @@ agy-standards/
 │   ├── go.md                           # Go architecture, error wrapping, concurrency & testing
 │   ├── python.md                       # Python CLI/service architecture, strict typing, ruff/mypy/pytest
 │   ├── java.md                         # Modern Java idioms, null-safety, Maven/Gradle verification
+│   ├── rust.md                         # Rust CLI/lib/service architecture, Google style, unsafe & Clippy
+│   ├── rust-ui.md                      # Layered pure-Rust cross-platform GUI utility standards
 │   ├── embedded.md                     # Embedded C/C++ deterministic memory, ISR safety, HAL
 │   └── shell.md                        # Bash/Shell naming (kebab-case CLI), safety, shellcheck & Bats
 ├── skills/                             # Lifecycle slash commands (/standards:s0-spec .. /standards:s6-release)
@@ -133,10 +135,12 @@ Always-on [`fragments/stack-routing.md`](fragments/stack-routing.md) (imported b
 - **Go**: Triggered by `go.mod` $\rightarrow$ enforces [standards/go.md](standards/go.md) (`go test -race ./...`, `go vet ./...`).
 - **Python**: Triggered by `pyproject.toml` / `setup.py` / `requirements.txt` $\rightarrow$ enforces [standards/python.md](standards/python.md) (`ruff check .`, `ruff format --check .`, `mypy` / `pyright`, `pytest`).
 - **Java**: Triggered by `pom.xml` / `build.gradle` / `build.gradle.kts` $\rightarrow$ enforces [standards/java.md](standards/java.md) (`./mvnw test` / `./gradlew check`).
+- **Rust**: Triggered by `Cargo.toml` $\rightarrow$ enforces [standards/rust.md](standards/rust.md) (`cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace --locked`).
+- **Rust GUI utility**: Triggered by pure-Rust GUI dependencies (`iced`, `egui`/`eframe`, `slint`, `dioxus`, `gpui`, `gtk4`) or `*.slint` $\rightarrow$ layers [standards/rust-ui.md](standards/rust-ui.md) on top of [standards/rust.md](standards/rust.md).
 - **Embedded C/C++**: Triggered by `CMakeLists.txt` / `platformio.ini` / `Kconfig` / `*.ld` / `Makefile` (firmware) $\rightarrow$ enforces [standards/embedded.md](standards/embedded.md) (deterministic memory, fixed-width types, ISR safety).
 - **Shell / Bash**: Triggered by `*.sh` / `*.bats` / `.bashrc.d/` / `bin/` $\rightarrow$ enforces [standards/shell.md](standards/shell.md) (`kebab-case` public interfaces, `shellcheck`, `bats`).
 
-To add a new stack (e.g. Rust, TypeScript), create `standards/<stack>.md` and add one row to `fragments/stack-routing.md`.
+To add a new stack (e.g. TypeScript, C#), create `standards/<stack>.md` and add one row to `fragments/stack-routing.md`.
 
 ---
 
