@@ -79,7 +79,7 @@ This walkthrough shows a complete feature-to-release cycle in `agy` with `agy-st
 >
 >  Confirm creating the integration branch, committing `docs/roadmap.md`, and publishing the branch?
 
-*(User confirms. Antigravity switches to the integration branch, commits `docs(roadmap): add initial dotctl implementation roadmap`, publishes the branch, and proceeds to Stage 2 for Slice `S1`. Each slice branches off and opens its PR against the integration branch, updating `docs/roadmap.md` to `Done (#<id>)`. Once all slices merge, Antigravity removes `docs/roadmap.md` and merges the integration branch into `main`.)*
+*(User confirms. Antigravity switches to the integration branch, commits `docs(roadmap): add initial dotctl implementation roadmap`, publishes the branch, and proceeds to Stage 2 for slice `S1`. Each slice branches off and opens its PR against the integration branch, updating `docs/roadmap.md` to `Done (#<id>)`. Once all slices merge, Antigravity proposes removing `docs/roadmap.md`, publishes the integration branch, and opens the final PR into `main`.)*
 
 ---
 
