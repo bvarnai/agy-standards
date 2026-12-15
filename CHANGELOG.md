@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+
 ### Added
 - Rust (`standards/rust.md`) and layered pure-Rust GUI utility (`standards/rust-ui.md`) engineering standards, stack routing (`fragments/stack-routing.md`), `cargo install` approval gate (`rules/GEMINI.md`), and Rust verification/manifest hooks in `s3-implement` and `s5-audit` (`#67`).
 
